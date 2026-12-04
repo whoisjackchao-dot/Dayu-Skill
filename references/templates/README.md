@@ -1,6 +1,6 @@
 # 模板集
 
-把本目录整体复制到新项目的 `docs/` 下，然后**按编号顺序填**。不要一次填完——每个文件在它所属阶段才填。
+把本目录整体复制到新项目的 `docs/` 下，编号用于查找，不代表填写顺序。先建索引，再按阶段和依赖填写。
 
 ```
 docs/
@@ -13,7 +13,7 @@ docs/
 │   ├── README.md         ← 冻结时间表
 │   └── M1-<名称>.md      ← 阶段 2 起逐个里程碑
 ├── 05-plan.md            ← 阶段 2
-├── 06-test-matrix.md     ← 阶段 4
+├── 06-test-matrix.md     ← 阶段 2 定义首个故事用例，阶段 3–4 回填
 ├── 07-evidence-log.md    ← 阶段 3 起持续追加
 ├── 08-readiness.md       ← 阶段 2 末
 ├── 09-acceptance.md      ← 阶段 5
@@ -24,16 +24,14 @@ docs/
 
 | 顺序 | 文件 | 出口条件 |
 | --- | --- | --- |
-| 1 | `03-feasibility.md` | 每条结论有证据等级；缺口台账已建立 |
-| 2 | `02-requirements.md` | 每条需求可被单独引用；门槛可判定 |
-| 3 | `01-decisions.md` | 未决项都写明"卡在谁那里、最迟何时" |
-| 4 | `05-plan.md` | 首个故事 DoR 七条满足 |
-| 5 | `contracts/` | 首个节点所需契约已冻结 |
-| 6 | `06-test-matrix.md` | 每条需求至少一条用例 |
-| 7 | `07-evidence-log.md` | 随开发持续追加 |
-| 8 | `08-readiness.md` | 进入编码前 |
-| 9 | `09-acceptance.md` | 每条门槛有记录 |
-| 10 | `10-delivery.md` | DoD 自检全绿 |
+| 1 | `00-index.md` | 建一屏索引，每次会话先读，收工更新 |
+| 2 | `03-feasibility.md` | 阶段 0：先立证据基线和缺口 |
+| 3 | `02-requirements.md` + `01-decisions.md` | 阶段 1：需求与待决项并行登记；决策表全程维护 |
+| 4 | `05-plan.md`、`04-adr.md`、`contracts/` | 阶段 2：按依赖规划故事、记录选择，冻结首个故事所需契约 |
+| 5 | `06-test-matrix.md` → `08-readiness.md` | 先定义首个故事的可观察断言，再核对 DoR 和授权；阻塞不编码 |
+| 6 | `07-evidence-log.md` + `06-test-matrix.md` | 阶段 3–4：分层执行后追加实证，回填用例状态 |
+| 7 | `09-acceptance.md` | 阶段 5：逐门槛、逐组复核原始证据 |
+| 8 | `10-delivery.md` | 阶段 6：核对 DoD 与交付授权 |
 
 ## 三条使用纪律
 

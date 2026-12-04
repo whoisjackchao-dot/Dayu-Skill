@@ -45,7 +45,7 @@
 | `contracts/` | 契约冻结与 ADR |
 | `05-plan.md` | 里程碑与 DoR |
 | `06-test-matrix.md` | 用例与追踪矩阵 |
-| `07-evidence-log.md` | RED/GREEN 证据 |
+| `07-evidence-log.md` | T/C/H/D 分层证据索引 |
 | `08-readiness.md` | 开发就绪核查 |
 | `09-acceptance.md` | 验收记录 |
 | `10-delivery.md` | 交付清单 |
