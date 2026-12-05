@@ -9,6 +9,10 @@
 - 实测（DSH 桌面版 0.2.2-rc.5）：插件安装返回 applied，插件行 `include:dayu-skill` 为 active；新 agent 会话技能目录列出 `dayu`，加载返回 `Base directory for this skill: <仓库>\dsh-plugin\skill`。浏览器端插件卡片/详情页渲染未截图验证。
 - 规范内容未改动：`dsh-plugin/skill/` 的技能正文（`SKILL.md`、`references/`、`examples/`、`provenance/`、`scripts/`）与仓库根一致（对应上游 commit `4510c0f`），`README.md`/`CHANGES.md` 带入根目录最新版以便随包阅读；本适配只增加分发形态。平铺安装继续可用。
 
+## 文档清理（2026-12-05）
+
+- README 删除「命名候选（未选，保留备查）」一节及其表格：备选命名属 ADR 内部记录，对首次读者是噪音；「命名约束」（kebab-case、名与目录一致、路由由 `description` 承担）与选型结论保留。历史记录中的“第二轮修订曾补充命名候选”保留不改，以如实反映修订过程。
+
 ## 离线修订（D1/D2 定稿）
 
 - 走查：`G1` 只验草稿行为；`R22 → G9 ← Q03` 将时延目标与批准分开。`PERF-01` 按三组分别记录，不合并分母；未提供任何产品运行结果。
