@@ -7,6 +7,18 @@
 - **给 agent 看**：`SKILL.md`（路由 + 铁律 + 阶段模型）。这是技能的入口，DSH 与 OpenCode 都读它。
 - **给人看**：本文件。说明它是什么、从哪来、为什么叫这个名字、边界在哪里。
 
+## 新功能：DSH 专属插件
+
+DeepSeek Harness（DSH）用户现在可以把本技能按**插件**安装，不再手工复制文件：技能 `dayu` 与全部 `references/`、`templates/`、`examples/`、`provenance/`、`scripts/` 随插件包分发，装一次、每个新会话可用；升级、停用、卸载都交给 DSH 的插件管理，不再依赖 `~/.dsh/skills/dayu/`。
+
+1. 把仓库下载到本地（建议短路径，如 `D:\DSH\Dayu-Skill`）。
+2. DSH 左侧栏 **插件** 页 → **安装** → **本地目录**，选中仓库里的 `dsh-plugin/`（不是仓库根）。
+3. **新开一个会话**，技能列表出现 `dayu` 即成功；输入 `/dayu` 验证。
+
+完整步骤、命令行安装、升级/卸载与常见问题见 [`docs/INSTALL-DSH.md`](docs/INSTALL-DSH.md)。插件包位于仓库的 `dsh-plugin/` 目录，与仓库根技能文件保持同步（`node scripts/sync-dsh-plugin.mjs`，`--check` 可校验）。
+
+> 已有平铺安装 `~/.dsh/skills/dayu/` 的，建议移走旧目录，避免技能列表里出现两个 `dayu`。
+
 ## 目标读者
 
 面向编程水平与项目管理经验不一、缺少专职测试、评审与流程管理能力的开发者。它把原本依赖团队经验与社交监督的环节，逐项变成一个人也能照着做的文档与清单。
