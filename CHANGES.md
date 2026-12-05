@@ -1,5 +1,16 @@
 # 本次离线修订
 
+## DSH 专属插件适配（2026-12-05）
+
+- 新增 `dsh-plugin/`：DeepSeek Harness（DSH）专属适配插件包。它把 `SKILL.md` 与 `references/`、`templates/`、`examples/`、`provenance/`、`scripts/` 一起打包分发，安装后由 `lib/index.js` 在运行时向 DSH 注册技能 `dayu`，资源基目录指向包内 `skill/`，正文里的相对链接因此照常解析。
+- 安装方式：用 DSH 插件管理器安装 `dsh-plugin/` 目录（桌面版：左侧栏「插件」→ 安装 → 本地目录；其他 profile：`dsh plugin --profile <name> add <绝对路径>/dsh-plugin`）。装完新开会话，技能目录即出现 `dayu`。
+- 新增 `docs/INSTALL-DSH.md`，覆盖新手图形安装、命令行安装、验证、升级/卸载与排错（刷新页面、`not a bundle`、旧平铺安装冲突、路径含空格）；README 增加「DSH 专属插件版（推荐）」一节并保留原有平铺安装说明。
+- 新增 `scripts/sync-dsh-plugin.mjs`：从仓库根同步技能文件到 `dsh-plugin/skill/`；`dsh-plugin/test/smoke.mjs` 校验注册结果、正文引用与关键资产可读，并检查 bundle 清单（patch、files、icon、locale、docs）。
+- 实测（DSH 桌面版 0.2.2-rc.5）：插件安装返回 applied，插件行 `include:dayu-skill` 为 active；新 agent 会话技能目录列出 `dayu`，加载返回 `Base directory for this skill: <仓库>\dsh-plugin\skill`。浏览器端插件卡片/详情页渲染未截图验证。
+- 规范内容未改动：`dsh-plugin/skill/` 的技能正文（`SKILL.md`、`references/`、`examples/`、`provenance/`、`scripts/`）与仓库根一致（对应上游 commit `4510c0f`），`README.md`/`CHANGES.md` 带入根目录最新版以便随包阅读；本适配只增加分发形态。平铺安装继续可用。
+
+## 离线修订（D1/D2 定稿）
+
 - 走查：`G1` 只验草稿行为；`R22 → G9 ← Q03` 将时延目标与批准分开。`PERF-01` 按三组分别记录，不合并分母；未提供任何产品运行结果。
 - 开工：仅内部可逆取值可暂定。跨端、验收、授权依赖未批，阻塞相关故事，不能用可配置开关代替批准。
 - 证据：统一五级，另记来源；只有 T 层要求业务 RED→GREEN。C/H/D 分别收集真实边界测试、实机观察、结构或来源审查证据。

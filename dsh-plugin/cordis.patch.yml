@@ -1,0 +1,12 @@
+# Bundle patch for dsh-dayu-skill。
+#
+# 这一行使本包成为 profile 的一个「层」（bundle），而不只是一个普通依赖：
+# `insert` 把插件行挂进配置树，`name` 必须等于 package.json 里的包名
+# （安装后从 profile 的 node_modules 解析）；`id` 是
+# `dsh --profile <name> --dump-config` 里可见的行 id。
+#
+# 插件本身没有配置项：技能正文与资源全部随包分发，apply() 只做只读注册。
+
+- insert:
+    - id: dayu-skill
+      name: dsh-dayu-skill

@@ -1,0 +1,112 @@
+{
+  "name": "dsh-dayu-skill",
+  "version": "1.0.0",
+  "description": "大禹（dayu）项目生命周期技能（DSH profile 插件）：需求分析、规划与契约冻结、里程碑、开发、测试、验收、交付的六阶段规范，铁律、证据分级、决策登记与可复制模板，全部随包分发。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "skill",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "sync": "node ../scripts/sync-dsh-plugin.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "skill",
+    "dayu",
+    "project-lifecycle",
+    "requirements",
+    "acceptance",
+    "evidence",
+    "spec-driven",
+    "long-context"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "whoisjackchao-dot",
+    "url": "https://github.com/whoisjackchao-dot"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whoisjackchao-dot/Dayu-Skill.git",
+    "directory": "dsh-plugin"
+  },
+  "homepage": "https://github.com/whoisjackchao-dot/Dayu-Skill/tree/main/dsh-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/whoisjackchao-dot/Dayu-Skill/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-profile",
+      "artifact": "cordis.patch.yml"
+    },
+    "install": {
+      "mode": "transactional",
+      "adapter": "profile-bundle",
+      "failurePolicy": "generation-rollback",
+      "touchesCurrentBeforeActivation": false
+    },
+    "lifecycle": {
+      "activation": "restart-profile",
+      "dispose": "supported"
+    },
+    "permissions": [
+      "fs:read"
+    ],
+    "compatibility": {
+      "dshVersions": [
+        "0.2.0-rc.1",
+        "0.2.2-rc.1"
+      ]
+    },
+    "upstream": {
+      "repository": "https://github.com/whoisjackchao-dot/Dayu-Skill",
+      "commit": "4510c0fdd85ff6f42bbcf522cfc5e65bee23885c",
+      "syncedAt": "2026-12-04T17:54:39+08:00"
+    },
+    "capability": {
+      "id": "dayu-skill",
+      "kind": "skill",
+      "invocation": "安装后在任一会话说「需求分析」「项目规划」「契约冻结」「验收」「交付」「长上下文项目」，模型会从技能目录加载 dayu；也可用 /dayu 显式调用。",
+      "expected": "dayu 出现在会话可用技能目录中；加载后返回完整 SKILL.md 正文，资源基目录指向插件包内的 skill/ 目录，references/、templates/、examples/、scripts/ 均可按相对路径直接读取。"
+    },
+    "evidence": {
+      "install": "node test/smoke.mjs 通过；安装后 profile 配置树可见 dayu-skill 行。",
+      "failureIsolation": "技能文件缺失或损坏时插件只告警、不影响 profile 启动。",
+      "hotReload": "技能正文随插件包版本更新，重启 profile 生效。",
+      "remove": "从 profile 移除 dsh-dayu-skill 即移除。"
+    }
+  }
+}

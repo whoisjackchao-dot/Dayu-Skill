@@ -82,6 +82,9 @@ Agent 作业有两个硬约束：上下文有限、会话之间不共享记忆�
 CHANGES.md                    本次离线修订摘要与自检命令
 SKILL.md                      agent 入口：铁律、阶段模型、路由表、未知处理、启动流程
 README.md                     本文件：给人看的说明、设计取舍、边界与评估
+dsh-plugin/                   DSH 专属插件包：用 DSH 插件管理器安装这个目录
+docs/
+  INSTALL-DSH.md              DSH 插件安装与排错指南（新手向）
 scripts/
   check_static.py             离线静态检查（无第三方依赖）
 
@@ -117,7 +120,7 @@ provenance/
 
 ## 安装位置
 
-同一份 `SKILL.md` 同时被两个系统识别——它们实现的是同一套 Agent Skills 约定，只是查找路径不同：
+技能正文只有一份 `SKILL.md`。**平铺安装**下两个系统按同一套 Agent Skills 约定各自扫描目录（路径不同，见下表）；DSH 还支持**插件安装**，把技能和资源一起打包分发，见下节。
 
 | 系统 | 路径 |
 | --- | --- |
@@ -126,7 +129,21 @@ provenance/
 
 约束（两个系统都适用）：`name` 必须匹配目录名、`description` 不超过 1024 字符、frontmatter 只含被识别的字段（`name` / `description` / `license` / `compatibility` / `metadata`）。
 
-### 安装 main
+### DSH 专属插件版（推荐）
+
+仓库里的 `dsh-plugin/` 是**给 DeepSeek Harness 做的专属适配插件包**。用 DSH 的插件管理器安装这个目录后，技能 `dayu` 会随插件注册进每个新会话，`references/`、`templates/`、`examples/` 由插件包解析，不必再手工拷贝文件；升级、停用、卸载也都回到插件管理里做。
+
+1. 把本仓库下载到本地（建议短路径，如 `D:\DSH\Dayu-Skill`）。
+2. 打开 DSH 左侧栏的 **插件** 页 → **安装** → 选择 **本地目录**。
+3. 选中仓库里的 **`dsh-plugin`** 文件夹（不是仓库根目录，根目录会报 `not a bundle`）。
+4. 新开一个会话：技能列表出现 `dayu` 即安装成功；输入 `/dayu` 或直接说「帮我做需求分析」即可触发。
+
+图形界面逐步说明、命令行安装（`dsh plugin --profile <name> add <绝对路径>/dsh-plugin`）、升级/卸载与常见问题（页面刷新、旧平铺安装冲突、路径含空格、`not a bundle`）见 **[docs/INSTALL-DSH.md](docs/INSTALL-DSH.md)**。
+
+> 桌面版 DSH 的 `desktop` profile 由应用独占管理，命令行会返回 `profile "desktop" is managed exclusively by the Electron application`；这种情况请用界面安装。
+> 如果以前手工装过 `~/.dsh/skills/dayu/`，建议把旧目录移走，避免技能列表里出现两个 `dayu`。
+
+### 平铺安装（OpenCode / 通用 Agent Skills 宿主）
 
 若你拿到的是包含 `dayu/` 的离线包，在包的上一级执行：
 
