@@ -1,6 +1,6 @@
 # 大禹 · 项目生命周期（dayu）
 
-把上游 [Dayu-Skill](https://github.com/whoisjackchao-dot/Dayu-Skill) 的 `dayu` 技能打包成 DSH 插件：安装后技能随包进入会话技能目录，规范正文与全部参考、模板、示例、脚本都由插件分发。
+把上游 [Dayu-Skill](https://github.com/whoisjackchao-dot/Dayu-Skill) 的 `dayu` 技能打包成 DSH 插件：安装后技能随包进入会话技能目录，规范正文与全部参考、模板、示例、脚本都由插件分发。本包位于上游仓库的 `dsh-plugin/` 目录，安装步骤见仓库根 [`docs/INSTALL-DSH.md`](../../docs/INSTALL-DSH.md)。
 
 ## 它是什么
 
@@ -37,7 +37,7 @@
 - `skill/examples/sanitized-walkthrough.md`：一份脱敏走查，展示各产物长什么样。
 - `skill/provenance/extraction-notes.md`：上游抽取过程记录（了解规范怎么来的、哪些是未验证项）。
 - `skill/scripts/check_static.py`：纯标准库的文档结构静态检查（不是宿主加载验收）；对 `skill/` 运行可自检这份上游镜像的文档一致性。
-- `skill/README.md`、`skill/CHANGES.md`：上游原文，便于对照来源与变更（安装方式以本插件 README 为准）。
+- `skill/README.md`、`skill/CHANGES.md`：由同步脚本带入仓库根最新版本（含 DSH 安装说明与变更记录）。
 
 ## 安装后的行为
 
@@ -51,11 +51,11 @@
 | 验证项 | 结果 |
 | --- | --- |
 | `node test/smoke.mjs` | 通过：`dayu`（5175 字符正文、14 处正文资源引用、19 份关键资产） |
-| 技能资产与上游一致性 | `skill/` 下 `SKILL.md`、`README.md`、`CHANGES.md`、`references/`、`examples/`、`provenance/`、`scripts/` 与上游提交 `4510c0f` 逐字节一致 |
+| 技能资产与上游一致性 | `skill/` 下 `SKILL.md`、`references/`、`examples/`、`provenance/`、`scripts/` 与上游提交 `4510c0f` 逐字节一致；`README.md`/`CHANGES.md` 带入根目录最新版 |
 | `check_static.py` | 用 DSH 自带 Python 3.12.14 对 `skill/` 运行：`PASS: document checks; 20 negative controls rejected` |
-| 安装 | `plugin_manager install_bundle` 返回 `application: applied`，profile 依赖为 `dsh-dayu-skill: link:D:/DSH/dsh-dayu-skill` |
+| 安装 | `plugin_manager install_bundle` 返回 `application: applied`，profile 依赖为 `dsh-dayu-skill: link:<仓库>/dsh-plugin` |
 | 配置树 | 插件行 `include:dayu-skill`（模块 `dsh-dayu-skill`，patchId `dayu-skill`）`enabled: true`、`fiberPhase: active` |
-| 新 agent 技能目录 | 在装好插件的 profile 里新起一个 agent：目录里有 `dayu`；加载返回 `Base directory for this skill: D:\DSH\dsh-dayu-skill\skill`（即插件包内目录，不是 `~/.dsh/skills`） |
+| 新 agent 技能目录 | 在装好插件的 profile 里新起一个 agent：目录里有 `dayu`；加载返回 `Base directory for this skill: <仓库>\dsh-plugin\skill`（即插件包内目录，不是 `~/.dsh/skills`） |
 | 同名技能 | 旧的 `dayu-ultra` 仍正常列出；旧平铺 `dayu` 已移入 `.retired\dayu-20261205-081101\` |
 
 > `fiberPhase: active` 表示插件的 `apply()` 已在运行中的 profile 里执行且未抛错——注册表对运行时技能的校验（名称、source、资源基目录等）因此已实际通过。新 agent 的技能目录与加载路径已在同一 profile 内实测。浏览器端详情页/图标的渲染效果仍需目视确认。
@@ -69,5 +69,5 @@
 
 ## 升级与卸载
 
-- 升级：用上游新内容替换 `skill/` → `node test/smoke.mjs` → 更新 `package.json` 的 `version` 与 `dshWorkshop.upstream`，重启 profile。
+- 升级：`git pull` 后用 `node scripts/sync-dsh-plugin.mjs` 同步根目录技能文件 → `node dsh-plugin/test/smoke.mjs` → 更新 `package.json` 的 `version` 与 `dshWorkshop.upstream`，重启 profile。
 - 卸载：从 profile 移除 `dsh-dayu-skill` 即移除整个技能，不残留用户目录文件。
