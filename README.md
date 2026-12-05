@@ -157,7 +157,7 @@ cp -r dayu ~/.config/opencode/skills/dayu      # OpenCode
 
 > 目录名必须是 `dayu`；OpenCode 会校验 `name` 与最后一级目录名一致。若从旧版仓库克隆（根目录直接是技能内容），先把目录改名为 `dayu` 再复制。
 
-本次离线修订不安装、不发布；只有另获授权才同步到宿主。修订摘要和离线自检命令见 `CHANGES.md`。
+平铺安装继续有效；如果你用 DSH，优先用上文的插件安装（升级与卸载更省事）。修订摘要和离线自检命令见 `CHANGES.md`。
 
 ### OpenCode 启动器：`/dayu`
 
